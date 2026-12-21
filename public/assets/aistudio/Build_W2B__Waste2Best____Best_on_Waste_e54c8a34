@@ -1,0 +1,701 @@
+﻿Build W2B (Waste2Best) – Best on Waste
+1. Project Overview
+Build a modern, colorful, AI-powered peer-to-peer marketplace web application called W2B (Waste2Best).
+Tagline: Best on Waste.
+Core Idea
+W2B is a marketplace that allows people to sell and buy reusable spare parts from appliances, machinery, vehicles, and electronic products.
+The fundamental idea is simple:
+One person's broken product can become another person's source of spare parts.
+For example:
+A person's RO water purifier may not work because its cartridge has expired. However, its booster motor, power adapter, motherboard, and other components may still be perfectly functional.
+Instead of throwing away the entire purifier, the owner can list its working components for sale on W2B.
+Another person whose water purifier needs a replacement booster motor can search W2B, find a compatible motor from another user, pay a small contact-unlock fee, and connect directly with the seller.
+This creates a circular economy, reduces electronic waste, saves money, and gives unused products a second life.
+Application Objectives
+1. Help people recover value from broken or unused products.
+2. Help buyers find affordable replacement spare parts.
+3. Reduce electronic waste through reuse and recycling.
+4. Use AI to identify products and their individual components.
+5. Connect buyers and sellers through a simple marketplace.
+6. Keep the platform free for sellers to register and list their parts.
+________________
+
+
+2. Technology Stack
+Build this as a desktop-first, responsive web application with a clean architecture that can later be converted into a mobile application.
+Preferred technology:
+* Frontend: React with TypeScript.
+* Build tool: Vite.
+* UI: Tailwind CSS.
+* Components: Modern reusable React components.
+* Icons: Lucide React.
+* AI: Google Gemini using the @google/genai SDK.
+* AI model: gemini-2.5-flash.
+* Data storage: LocalStorage for the initial working prototype.
+* Architecture: Modular, reusable components and services.
+* Image handling: Image upload and preview.
+* Currency: Indian Rupees (₹).
+* Location: Indian addresses and locations.
+* Phone format: Indian +91 format.
+Keep AI integration isolated in a dedicated service module so the model can be upgraded later without changing the entire application.
+Never expose the Gemini API key in frontend source code. Use a secure server-side API endpoint or backend service for Gemini requests. If a backend is not implemented in the initial prototype, provide a clearly identified demo mode with sample AI responses.
+The application must work immediately after setup, including a demo mode without requiring an API key.
+________________
+
+
+3. Branding and UI Design
+Brand Identity
+Application name: W2B
+Full name: Waste2Best
+Tagline: Best on Waste.
+Create a memorable and modern visual identity around sustainability, reuse, repair, and affordability.
+Use a simple W2B logo concept combining:
+* Circular arrows.
+* A reusable component or gear.
+* A sustainability-inspired visual.
+Landing Page
+Create an attractive landing page with:
+* W2B logo and application name.
+* Tagline: Best on Waste.
+* A short explanation of the platform.
+* Attractive illustrations or images representing repairing, reusing, and recycling.
+* Three or four category illustrations.
+* Two prominent action cards.
+The two main actions must be:
+1. I HAVE – Sell My Spare Parts.
+2. I WANT – Find Spare Parts.
+Make these two actions visually distinct and immediately understandable.
+Two Separate UI Experiences
+The seller and buyer experiences must have distinct visual identities.
+Seller – I HAVE
+Theme: Emerald Green and Teal.
+Meaning: Sustainability, reuse, earning value, and contributing to the environment.
+Use:
+* Emerald green primary buttons.
+* Teal highlights.
+* Light green backgrounds.
+* Green success indicators.
+Buyer – I WANT
+Theme: Royal Blue and Amber/Orange.
+Meaning: Discovery, solutions, affordability, and repairing products.
+Use:
+* Royal blue primary buttons.
+* Amber/orange highlights.
+* Light blue backgrounds.
+* Orange availability indicators.
+The themes must dynamically change when users switch between seller and buyer modes.
+Keep both experiences simple, consistent, and visually attractive.
+________________
+
+
+4. Main Navigation
+The landing page must have two main navigation options:
+* I HAVE
+* I WANT
+Each option should open its own dedicated experience.
+Provide a simple navigation structure with:
+* Home
+* My Listings (Seller)
+* Find Parts (Buyer)
+* My Activity
+* Profile
+Avoid complicated navigation, unnecessary menus, and excessive information.
+________________
+
+
+5. Supported Product Categories
+The application must support different kinds of products, not just household appliances.
+The word "Item" refers to any appliance, machine, vehicle, electronic device, or other product that contains reusable components.
+Create the following initial categories.
+A. Home Appliances
+Sample products:
+1. RO Water Purifier
+   * Filter Cartridge
+   * Booster Motor
+   * Power Adapter
+   * SMPS
+   * Main PCB / Motherboard
+   * Solenoid Valve
+   * Storage Tank
+   * TDS Controller
+2. Front-Load Washing Machine
+   * Drain Pump
+   * Drum Motor
+   * Control PCB
+   * Door Lock
+   * Water Inlet Valve
+   * Display Panel
+3. Microwave Oven
+   * Control Board
+   * Turntable Motor
+   * Display Panel
+   * Door Switch
+   * Cooling Fan
+B. Vehicles and Automotive
+1. Two-Wheeler / Scooter
+   * Headlight Assembly
+   * Speedometer Cluster
+   * CDI Unit
+   * Ignition Coil
+   * Starter Motor
+   * Fuel Pump
+2. Car / Hatchback / Sedan
+   * Alternator
+   * Side Mirror
+   * Infotainment Screen
+   * Radiator Fan
+   * Starter Motor
+   * Power Window Motor
+C. Electronics
+1. Laptop / Desktop
+   * RAM
+   * SSD
+   * Cooling Fan
+   * Display Panel
+   * Battery
+   * Keyboard
+   * Power Adapter
+2. LED Smart TV
+   * Power Supply Board
+   * T-Con Board
+   * Backlight Strips
+   * Speakers
+   * Mainboard
+   * Display Panel
+Allow users to add products outside these predefined categories.
+________________
+
+
+6. FLOW ONE: I HAVE – SELLER EXPERIENCE
+The seller is someone who owns an appliance, machine, vehicle, or electronic product and wants to sell its reusable components.
+Step 1: Seller Registration
+Create a simple registration form.
+Required fields:
+* Full Name
+* Mobile Number (+91)
+* Address
+* City
+* State
+* PIN Code
+The address should represent the actual location where the item is available for inspection or collection.
+Allow the seller to register and list products completely free of charge.
+Display:
+"Free Registration – No Listing Charges."
+For the prototype, persist registration details in LocalStorage.
+Step 2: Scan or Add Item
+Create an AI-powered item scanner.
+Provide two options:
+1. Upload an Item Image.
+2. Select a Sample Item.
+Allow users to upload an image using the desktop file picker and display an image preview.
+The AI should analyze the uploaded image and attempt to identify:
+* Product category.
+* Product name.
+* Brand.
+* Model.
+* Approximate manufacturing year, if identifiable.
+* Major components and spare parts.
+Important: Never invent an exact model number or manufacturing year from an image when it cannot be identified. Allow the user to enter or edit these details.
+The AI should generate a list of potential reusable components.
+For example, scanning an RO Water Purifier should produce:
+* Filter Cartridge
+* Booster Motor
+* Power Adapter
+* Motherboard
+* Solenoid Valve
+* Storage Tank
+Provide a button:
+"Identify My Item & Parts"
+Step 3: Item Information
+Display an attractive item information card containing:
+* Product Image.
+* Category.
+* Item Name.
+* Brand.
+* Model.
+* Manufacturing Year.
+* Additional Description.
+Allow the seller to edit these details.
+Step 4: AI-Generated Parts Listing
+Display an interactive table containing all components identified by AI.
+Columns:
+Field
+	Description
+	Part Name
+	AI-generated component name
+	Working Condition
+	Yes / No / Unknown
+	Available to Sell
+	Yes / No
+	Estimated Price
+	AI-calculated approximate value in ₹
+	My Quote Price
+	Seller's asking price in ₹
+	Requirements:
+1. Automatically populate the part names.
+2. Allow the seller to edit or remove parts.
+3. Allow the seller to add additional parts manually.
+4. Provide a simple Yes/No/Unknown condition selector.
+5. Provide an Available to Sell checkbox.
+6. Automatically calculate the estimated price.
+7. Allow the seller to enter their own quote price.
+8. Suggest a default quote price based on the estimated price.
+9. Allow the seller to change the quote price.
+AI Price Estimation
+The AI should estimate the approximate resale value of each component based on:
+* Component type.
+* Product brand and model.
+* Product age.
+* Original product category.
+* Condition, when provided.
+* Approximate second-hand spare-part value.
+All prices must be in Indian Rupees (₹).
+Display a note:
+"AI-generated prices are indicative estimates. Actual resale value may vary depending on condition, demand, and compatibility."
+Do not present AI estimates as verified live market prices.
+Step 5: Publish Listing
+Provide a prominent button:
+"Post My Spare Parts"
+Before publishing, validate:
+* Seller registration.
+* Product details.
+* Working condition.
+* Availability.
+* Quote price.
+Only parts marked:
+* Working = Yes.
+* Available to Sell = Yes.
+should appear as available inventory for buyers.
+Save the complete listing in LocalStorage.
+Show a success screen:
+"Your item has been listed successfully!"
+Display:
+* Item information.
+* Number of parts listed.
+* Number of parts available for sale.
+* Link to My Listings.
+Seller Dashboard
+Create a simple dashboard showing:
+* Total Items Listed.
+* Total Available Parts.
+* Parts Sold / Unavailable.
+* Recent Listings.
+Allow sellers to:
+* View listings.
+* Edit listings.
+* Change availability.
+* Remove listings.
+There must be no seller registration fee or listing fee.
+________________
+
+
+7. FLOW TWO: I WANT – BUYER EXPERIENCE
+The buyer is someone who needs a spare part to repair an existing appliance, machine, vehicle, or electronic product.
+Step 1: Buyer Registration
+Create a simple registration form.
+Fields:
+* Full Name.
+* Mobile Number (+91).
+* Address.
+* City.
+* State.
+* PIN Code.
+Save the registration details in LocalStorage for the prototype.
+Step 2: Scan My Item
+Allow the buyer to:
+1. Upload an image of their existing product.
+2. Select a sample item.
+3. Manually search for a product.
+The AI should identify:
+* Category.
+* Item Name.
+* Brand.
+* Model.
+* Approximate Year.
+Generate a list of potential components belonging to the identified product.
+For example, scanning an RO Water Purifier may generate:
+* Filter Cartridge.
+* Booster Motor.
+* Power Adapter.
+* Motherboard.
+* Solenoid Valve.
+Important: The buyer must be able to select the specific component they need. Image recognition alone must not assume which component is faulty.
+Provide a simple action:
+"Find Available Spare Parts"
+Step 3: Display Item Details
+Display the detected item in a header card:
+* Product Image.
+* Category.
+* Item Name.
+* Brand.
+* Model.
+* Year.
+Allow users to edit the details if required.
+Step 4: Parts Availability Table
+Display the identified components in an easy-to-understand table.
+Columns:
+Field
+	Description
+	Part Name
+	Component name
+	Availability
+	Number of matching working parts available in W2B
+	Example:
+Part Name
+	Availability
+	Filter Cartridge
+	2 Available
+	Booster Motor
+	3 Available
+	Power Adapter
+	4 Available
+	Motherboard
+	1 Available
+	Solenoid Valve
+	0 Available
+	The availability number must be dynamically calculated from the seller listings stored in the application.
+Critical Requirement
+The availability count must be clickable.
+When a buyer clicks "3 Available", open the matching seller list.
+If there are no matching parts, display:
+"No matching spare parts are currently available."
+Offer the buyer an option to check again later.
+________________
+
+
+8. SELLER LIST AND CONTACT UNLOCK
+When the buyer clicks an available part count, display a seller listing page or modal.
+Each seller card must display:
+* Seller Name.
+* Original Product Name.
+* Brand and Model.
+* Item Manufacturing Year.
+* Part Name.
+* Working Condition.
+* Seller Quote Price (₹).
+* Partial Address / Neighborhood.
+* Masked Phone Number.
+Example:
+Seller: Rajesh Kumar
+Original Item: RO Water Purifier
+Model: Kent Grand Plus
+Year: 2022
+Part: Booster Motor
+Condition: Working
+Quote Price: ₹650
+Location: Anna Nagar, Chennai
+Phone: +91 98XXX-XXX12
+The buyer should be able to compare multiple sellers before unlocking a contact.
+Contact Unlock Fee
+The platform charges the buyer a small contact-unlock fee.
+Fee = 1% of the seller's quoted part price.
+Example:
+Seller Quote Price
+	Unlock Fee
+	₹500
+	₹5
+	₹650
+	₹6.50
+	₹1,000
+	₹10
+	₹2,500
+	₹25
+	Calculate this automatically for each seller.
+Round currency to two decimal places.
+Display a button:
+"Unlock Seller Contact – Pay ₹6.50"
+Payment Experience
+For the initial prototype, implement a simulated payment confirmation.
+The payment flow should:
+1. Display the seller's quoted price.
+2. Display the 1% contact-unlock fee.
+3. Show a payment confirmation modal.
+4. Ask the buyer to confirm the simulated payment.
+5. On confirmation, mark the contact as unlocked.
+6. Reveal the seller's complete phone number and full address.
+Clearly label this as a DEMO PAYMENT.
+Do not implement a real payment gateway at this stage.
+In the future, the payment module should be replaceable with Razorpay or another Indian payment gateway.
+Important Security Requirement
+Before a successful payment confirmation:
+* Never show the complete phone number.
+* Never show the full street address.
+After successful payment confirmation:
+* Reveal the complete contact number.
+* Reveal the complete seller address.
+Maintain an unlock record so the same buyer does not need to pay repeatedly to access the same seller's contact for the same listing.
+________________
+
+
+9. PRELOADED DEMO DATA
+The application must come with realistic sample data.
+Preload at least 8 seller listings across the following categories:
+1. RO Water Purifier.
+2. Washing Machine.
+3. Microwave Oven.
+4. Scooter.
+5. Car.
+6. Laptop.
+7. LED Smart TV.
+8. Desktop Computer.
+Use realistic Indian names, locations, and +91 phone numbers.
+Example locations:
+* Anna Nagar, Chennai.
+* T. Nagar, Chennai.
+* Velachery, Chennai.
+* Adyar, Chennai.
+* Tambaram, Chennai.
+* Bengaluru.
+* Coimbatore.
+* Hyderabad.
+Each listing should contain:
+* Seller details.
+* Item details.
+* Brand.
+* Model.
+* Manufacturing year.
+* Product image or attractive placeholder.
+* Component names.
+* Working condition.
+* Availability.
+* Estimated price.
+* Seller quote price.
+Ensure multiple sellers have the same type of component so the buyer can see multiple matching results.
+The buyer experience must work immediately without registering a new seller.
+Preloaded demo data must be visible from the buyer's search experience.
+________________
+
+
+10. SEARCH AND COMPATIBILITY
+Implement a simple but useful search mechanism.
+Buyers should be able to search using:
+* Product Name.
+* Brand.
+* Model.
+* Part Name.
+* Category.
+Use compatibility matching rather than only matching identical product names.
+For example, a buyer searching for a Kent RO Booster Motor should be able to find a compatible booster motor listed from another Kent RO purifier.
+Consider:
+* Part type.
+* Brand.
+* Model compatibility.
+* Technical specifications, when available.
+Do not claim two components are compatible merely because they have similar names.
+Where compatibility is uncertain, display:
+"Compatibility needs verification."
+Allow buyers to filter by:
+* Price.
+* Location.
+* Product year.
+* Brand.
+* Availability.
+Keep the initial search interface simple.
+________________
+
+
+11. DESIGN AND USER EXPERIENCE
+The application should look like a professionally designed commercial marketplace, not a basic admin dashboard.
+Design principles:
+1. Simple and intuitive.
+2. Colorful but not overwhelming.
+3. Modern typography.
+4. Attractive cards.
+5. Clear icons.
+6. Good spacing.
+7. Responsive layouts.
+8. Easy-to-read tables.
+9. Friendly empty states.
+10. Clear success and error messages.
+Use high-quality product images or category-specific illustrations.
+Avoid excessive text on the main screens.
+Use meaningful icons for:
+* Appliances.
+* Vehicles.
+* Electronics.
+* Spare parts.
+* Scanning.
+* Recycling.
+* Search.
+* Selling.
+* Buying.
+* Payments.
+Use subtle transitions, hover effects, and loading animations.
+The application must be optimized for desktop screens but should also work on tablets and mobile browsers.
+________________
+
+
+12. APPLICATION ARCHITECTURE
+Organize the code into reusable modules.
+Suggested structure:
+src/
+components/
+common/
+layout/
+seller/
+buyer/
+scanner/
+marketplace/
+payment/
+pages/
+HomePage
+SellerRegistration
+SellerDashboard
+AddItemPage
+SellerListings
+BuyerRegistration
+BuyerDashboard
+SearchPartsPage
+SellerResultsPage
+services/
+geminiService
+itemDetectionService
+pricingService
+inventoryService
+paymentService
+data/
+demoListings
+categories
+hooks/
+types/
+utils/
+Create reusable data models for:
+* User.
+* Seller.
+* Buyer.
+* Item.
+* Part.
+* Listing.
+* ContactUnlock.
+* Payment.
+Keep business logic separate from UI components.
+Use LocalStorage for persistent prototype data.
+Ensure that seller listings, buyer searches, and contact unlocks use the same shared data store.
+________________
+
+
+13. DOCUMENTATION
+Create the following two complete Markdown documents in the project root.
+README.md
+Include:
+1. Project overview.
+2. Business concept.
+3. Main features.
+4. Technology stack.
+5. Application architecture.
+6. Installation instructions.
+7. Environment variable configuration.
+8. How to run locally.
+9. Gemini API integration instructions.
+10. Demo data information.
+11. Future development roadmap.
+HOW_IT_WORKS.md
+Explain the complete application workflow.
+Include:
+1. W2B business concept.
+2. I HAVE seller workflow.
+3. I WANT buyer workflow.
+4. AI image scanning process.
+5. Component identification logic.
+6. AI price estimation.
+7. Inventory matching.
+8. Seller discovery.
+9. Contact unlocking.
+10. 1% fee calculation.
+11. Simulated payment workflow.
+12. Data storage.
+13. Future real payment integration.
+Write these documents in clear, understandable language.
+________________
+
+
+14. FUNCTIONAL REQUIREMENTS AND ACCEPTANCE CRITERIA
+This is not just a UI design exercise.
+Build an interactive application with working navigation, forms, tables, modals, and business logic.
+Verify the following scenarios:
+Seller Testing
+1. Open the application.
+2. Select I HAVE.
+3. Register a seller.
+4. Upload an item image or select an RO Water Purifier demo preset.
+5. Generate component parts.
+6. Edit component details.
+7. Mark some components as working.
+8. Mark some components as available to sell.
+9. Enter quote prices.
+10. Publish the listing.
+11. Confirm that the listing appears in seller inventory.
+Buyer Testing
+1. Open the application.
+2. Select I WANT.
+3. Register a buyer.
+4. Upload an item image or select the RO Water Purifier demo preset.
+5. View the detected components.
+6. Select Booster Motor.
+7. View the available seller count.
+8. Click the availability count.
+9. View matching sellers.
+10. Compare their quote prices.
+11. Click Unlock Seller Contact.
+12. Confirm the demo payment.
+13. Verify that the full phone number and address are revealed.
+Data Consistency Testing
+1. When a seller adds a listing, buyer availability must update.
+2. When a seller changes availability to No, buyer availability must decrease.
+3. When a seller removes a listing, it must disappear from buyer search.
+4. Only working and available parts should appear in buyer results.
+5. The 1% unlock fee must be calculated from the selected seller's quote price.
+6. Once unlocked, the buyer must retain access to that seller's contact details.
+General Testing
+* No broken navigation.
+* No empty or non-functional buttons.
+* No hardcoded availability counts.
+* No fake AI claims.
+* No exposure of seller private contact details before unlocking.
+* No seller listing charges.
+* All important application data should persist after browser refresh.
+________________
+
+
+15. FUTURE ROADMAP
+Keep the architecture ready for future improvements:
+1. Real authentication using mobile OTP.
+2. Cloud database using Firebase or Supabase.
+3. Cloud image storage.
+4. Real Gemini AI integration.
+5. AI-based product and component compatibility.
+6. Real UPI/Razorpay payment integration.
+7. Seller ratings and reviews.
+8. Buyer and seller messaging.
+9. Location-based search.
+10. Pickup and delivery coordination.
+11. Mobile application using React Native or Flutter.
+12. Admin dashboard and marketplace analytics.
+13. Repair technicians and service-centre accounts.
+14. Notifications when a requested part becomes available.
+Do not implement all future features now. Build the architecture so these can be introduced later.
+________________
+
+
+16. FINAL INSTRUCTIONS TO GOOGLE AI STUDIO
+Build the complete W2B application now.
+Prioritize the following:
+1. A visually impressive and professional landing page.
+2. Clearly separated I HAVE and I WANT experiences.
+3. Different color themes for sellers and buyers.
+4. Fully functional seller registration and listing.
+5. AI-based item and component identification.
+6. AI-assisted price estimation.
+7. Fully functional buyer search.
+8. Dynamic seller availability counts.
+9. Seller comparison.
+10. Working 1% contact-unlock demo payment.
+11. Persistent demo data.
+12. Complete README.md and HOW_IT_WORKS.md.
+Do not generate only a static prototype or a collection of disconnected screens.
+The entire primary workflow must be clickable and demonstrable.
+Use realistic sample data so that the application can be tested immediately.
+Make the application feel like a real, production-quality startup marketplace.
+Remember the central philosophy of W2B:
+"Don't Waste It. Part It. Reuse It."
+Build W2B – Waste2Best – Best on Waste.

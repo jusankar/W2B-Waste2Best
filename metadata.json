@@ -1,0 +1,6 @@
+{
+  "name": "W2B — Waste2Best",
+  "description": "Best on Waste: AI-powered peer-to-peer spare parts marketplace connecting sellers of broken or unused appliances, vehicles, and electronics with buyers seeking affordable reusable components.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
